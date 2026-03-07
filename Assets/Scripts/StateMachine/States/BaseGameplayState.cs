@@ -27,6 +27,7 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
         base.OnEnter();
 
         eventChannelSO.OnGameEnd.AddListener(OnGameEnd);
+        eventChannelSO.OnFirstEntry.AddListener(OnFirstEntry);
 
         gamesCount = PlayerPrefs.GetInt(GamesCounterKey, 0);
         var wins = PlayerPrefs.GetInt(WinsKey, 0);
@@ -40,11 +41,13 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
     {
         base.OnExit();
         eventChannelSO.OnGameEnd.RemoveListener(OnGameEnd);
+        eventChannelSO.OnFirstEntry.RemoveListener(OnFirstEntry);
+
         eventChannelSO.OnGameplayClear?.Invoke();
         gameController.UnloadGame();
     }
 
-    private void OnGameUnload()
+    private void OnFirstEntry()
     {
         gamesCount++;
         PlayerPrefs.SetInt(GamesCounterKey, gamesCount);
@@ -52,16 +55,30 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
 
     private void OnGameEnd(bool isWin, string answer)
     {
+        // Update wins amount
+        var wins = PlayerPrefs.GetInt(WinsKey, 0);
         if (isWin)
         {
-            var wins = PlayerPrefs.GetInt(WinsKey, 0);
             wins++;
             PlayerPrefs.SetInt(WinsKey, wins);
         }
+        // Refresh UI
+        var winRatio = gamesCount > 0 ? (wins / (float)gamesCount) * 100f : 0;
+        gamesCount = PlayerPrefs.GetInt(GamesCounterKey, 0);
+        gamesCounter.InitCounter(gamesCount, winRatio);
+
         var title = isWin ? "You've won!" : "You've lost!";
-        var message = $"The word was: {answer.ToUpper()}\nPlay again?";
-        OnGameUnload();
+        var wordLink = $"<link={UrlUtils.TMPLinkId}><color=#21CAD4>{answer.ToUpper()}</color></link>";
+        var message = $"The word was: {wordLink}\nPlay again?";
         confirmationPopup.Show(title, message, ReinitState, GoToMainMenu, gameEndPopupDelay);
+        // Show translation
+        StartCoroutine(UrlUtils.GetTranslatedWord(answer, translatedWord =>
+        {
+            if (translatedWord != "")
+            {
+                confirmationPopup.ObservableMessage = $"The word was: {wordLink} (pl. {translatedWord})\nPlay again?";
+            }
+        }));
     }
 
     protected void OnCloseClick()
@@ -76,7 +93,6 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
 
     private void LeaveGame()
     {
-        OnGameUnload();
         GoToMainMenu();
     }
 

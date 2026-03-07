@@ -16,4 +16,7 @@ public class EventChannelSO : ScriptableObject
 
     [NonSerialized]
     public UnityEvent<bool, string> OnGameEnd = new();
+
+    [NonSerialized]
+    public UnityEvent OnFirstEntry = new();
 }

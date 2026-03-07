@@ -18,7 +18,7 @@ public class DictionarleController : BaseGameController
     private DictionarleGuessLabel guessPrefab;
     
     [SerializeField]
-    private PersistentTMPInputField inputField;
+    private TMP_InputField inputField;
     
     [SerializeField]
     private DictionarleGuessesCounter guessCounter;
@@ -105,6 +105,11 @@ public class DictionarleController : BaseGameController
 
     private void TrySubmitWord(string _)
     {
+        if (currentTry == 0)
+        {
+            eventChannelSO.OnFirstEntry?.Invoke();
+        }
+
         wordGuess = inputField.text;
         if (!guesses.Any(x => x.Equals(wordGuess, StringComparison.CurrentCultureIgnoreCase))
             && !answers.Any(x => x.Equals(wordGuess, StringComparison.CurrentCultureIgnoreCase)))
@@ -142,7 +147,7 @@ public class DictionarleController : BaseGameController
         inputField.ActivateInputField();
         inputField.Select();
 
-        //StartCoroutine(MoveTextEnd_NextFrame());
+        StartCoroutine(MoveTextEnd_NextFrame());
     }
 
     IEnumerator MoveTextEnd_NextFrame()

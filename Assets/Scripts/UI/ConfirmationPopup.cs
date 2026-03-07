@@ -2,9 +2,10 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class ConfirmationPopup : MonoBehaviour
+public class ConfirmationPopup : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField]
     private TextMeshProUGUI title;
@@ -20,6 +21,12 @@ public class ConfirmationPopup : MonoBehaviour
     
     [SerializeField]
     private GameObject confirmationPopupObject;
+
+    public string ObservableMessage
+    {
+        get => message.text;
+        set => message.text = value;
+    }
 
     public void Show(string titleText, string messageText, UnityAction confirmAction, UnityAction declineAction = null, float delay = 0f)
     {
@@ -57,5 +64,21 @@ public class ConfirmationPopup : MonoBehaviour
         message.text = string.Empty;
         confirmButton.onClick.RemoveAllListeners();
         declineButton.onClick.RemoveAllListeners();
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        var linkIndex = TMP_TextUtilities.FindIntersectingLink(message, eventData.position, eventData.pressEventCamera);
+
+        if (linkIndex != -1)
+        {
+            var linkInfo = message.textInfo.linkInfo[linkIndex];
+            var linkId = linkInfo.GetLinkID();
+
+            if (linkId == UrlUtils.TMPLinkId)
+            {
+                UrlUtils.GoToTranslateUrl(linkInfo.GetLinkText().ToLower());
+            }
+        }
     }
 }

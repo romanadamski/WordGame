@@ -99,6 +99,11 @@ public class WordleController : BaseGameController
 
     private void TrySubmitWord()
     {
+        if (currentTry == 0)
+        {
+            eventChannelSO.OnFirstEntry?.Invoke();
+        }
+
         var word = new string(wordGuess);
         if (currentIndex < MAX_LETTERS)
         {

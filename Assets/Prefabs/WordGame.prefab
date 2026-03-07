@@ -334,7 +334,7 @@ MonoBehaviour:
   eventChannelSO: {fileID: 11400000, guid: 358ddce160852ab46b0316ac9f34fd27, type: 2}
   gameSettingsSO: {fileID: 11400000, guid: 12c2f94c4125737478398cdbfabff107, type: 2}
   guessPrefab: {fileID: 4579267082866786594, guid: 79d170b0ca7f6f340a63e8002c3c4e93, type: 3}
-  inputField: {fileID: 8886493292396014568}
+  inputField: {fileID: 5680191835259711203}
   guessCounter: {fileID: 6929022137150261197}
   guessesBefore: {fileID: 4452570634744962956}
   guessesAfter: {fileID: 3024048738933662320}
@@ -1541,6 +1541,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6930126832322725267, guid: 872a71c96fb4cab42bcb536148f7fb01, type: 3}
   m_PrefabInstance: {fileID: 3291074928346390487}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5680191835259711203 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7167522052817908020, guid: 872a71c96fb4cab42bcb536148f7fb01, type: 3}
+  m_PrefabInstance: {fileID: 3291074928346390487}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &5687268361779068531 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7152001276777030052, guid: 872a71c96fb4cab42bcb536148f7fb01, type: 3}
@@ -1594,16 +1605,5 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15931a087bb0fc541b6b1470881bc2bb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &8886493292396014568 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6268753004625671231, guid: 872a71c96fb4cab42bcb536148f7fb01, type: 3}
-  m_PrefabInstance: {fileID: 3291074928346390487}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f24e723b92109884c9d0b4593f61611d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
