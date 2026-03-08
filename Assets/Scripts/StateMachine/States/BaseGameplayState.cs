@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class BaseGameplayState : StateWithMenu<GameplayMenu>
 {
@@ -16,7 +17,7 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
     
     [SerializeField]
     private float gameEndPopupDelay = 0f;
-
+    
     protected virtual string GamesCounterKey => "";
     protected virtual string WinsKey => "";
 
@@ -72,13 +73,20 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
         var message = $"The word was: {wordLink}\nPlay again?";
         confirmationPopup.Show(title, message, ReinitState, GoToMainMenu, gameEndPopupDelay);
         // Show translation
-        StartCoroutine(UrlUtils.GetTranslatedWord(answer, translatedWord =>
+        StartCoroutine(GetWordTranslation(answer, wordLink));
+    }
+
+    private IEnumerator GetWordTranslation(string answer, string wordLink)
+    {
+        yield return UrlUtils.WaitForInternet();
+
+        yield return UrlUtils.GetTranslatedWord(answer, translatedWord =>
         {
             if (translatedWord != "")
             {
-                confirmationPopup.ObservableMessage = $"The word was: {wordLink} (pl. {translatedWord})\nPlay again?";
+                confirmationPopup.ObservableMessage = $"The word was: {wordLink} (pl. {translatedWord.Trim()})\nPlay again?";
             }
-        }));
+        });
     }
 
     protected void OnCloseClick()

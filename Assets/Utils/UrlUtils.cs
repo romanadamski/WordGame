@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Networking;
 
 public static class UrlUtils
@@ -8,6 +9,10 @@ public static class UrlUtils
     private const string URL_POSTFIX = "+po+polsku";
 
     public static string TMPLinkId = "translate";
+
+    public static UnityEvent OnInternetConnected { get; private set; } = new();
+
+    private static bool hasInternet = false;
 
     public static void GoToTranslateUrl(string word)
     {
@@ -31,6 +36,29 @@ public static class UrlUtils
         else
         {
             callback?.Invoke("");
+        }
+    }
+
+    public static IEnumerator WaitForInternet()
+    {
+        hasInternet = false;
+        while (!hasInternet)
+        {
+            using (UnityWebRequest request = UnityWebRequest.Get("https://www.google.com"))
+            {
+                request.timeout = 5;
+                yield return request.SendWebRequest();
+
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    hasInternet = true;
+
+                    OnInternetConnected?.Invoke();
+                    yield break;
+                }
+            }
+
+            yield return new WaitForSeconds(2f);
         }
     }
 }
