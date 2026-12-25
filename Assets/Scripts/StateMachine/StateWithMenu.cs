@@ -2,7 +2,6 @@
 
 public abstract class StateWithMenu<T> : State where T : BaseMenu
 {
-    //todo zenject
     [SerializeField]
     protected T menu; 
 

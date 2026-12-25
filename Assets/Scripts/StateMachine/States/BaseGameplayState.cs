@@ -5,6 +5,9 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
 {
     [SerializeField]
     protected EventChannelSO eventChannelSO;
+    
+    [SerializeField]
+    protected GameStateSO gameStateSO;
 
     [SerializeField]
     protected ConfirmationPopup confirmationPopup;
@@ -52,6 +55,7 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
     {
         gamesCount++;
         PlayerPrefs.SetInt(GamesCounterKey, gamesCount);
+        eventChannelSO.OnFirstEntry.RemoveListener(OnFirstEntry);
     }
 
     private void OnGameEnd(bool isWin, string answer)
@@ -63,17 +67,24 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
             wins++;
             PlayerPrefs.SetInt(WinsKey, wins);
         }
+
         // Refresh UI
         var winRatio = gamesCount > 0 ? (wins / (float)gamesCount) * 100f : 0;
         gamesCount = PlayerPrefs.GetInt(GamesCounterKey, 0);
         gamesCounter.InitCounter(gamesCount, winRatio);
+        var isPl = gameStateSO.CurrentLanguageConfig.Language == LanguageType.PL;
 
         var title = isWin ? "You've won!" : "You've lost!";
-        var wordLink = $"<link={UrlUtils.TMPLinkId}><color=#21CAD4>{answer.ToUpper()}</color></link>";
+        var wordLink = isPl ? answer.ToUpper()
+            : $"<link={UrlUtils.TMPLinkId}><color=#21CAD4>{answer.ToUpper()}</color></link>";
         var message = $"The word was: {wordLink}\nPlay again?";
         confirmationPopup.Show(title, message, ReinitState, GoToMainMenu, gameEndPopupDelay);
-        // Show translation
-        StartCoroutine(GetWordTranslation(answer, wordLink));
+
+        if (!isPl)
+        {
+            // Show translation
+            StartCoroutine(GetWordTranslation(answer, wordLink));
+        }
     }
 
     private IEnumerator GetWordTranslation(string answer, string wordLink)
