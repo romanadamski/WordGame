@@ -1,1 +1,1 @@
-A 2D arcade shooter inspired by the classic Asteroids, built in Unity (C#) with six levels, enemy ships, asteroids that break into smaller pieces and saved high scores.
+A word puzzle game built in Unity (C#) with two modes, a Wordle-style guessing game and one where you narrow down a hidden word by alphabetical order, both playable in English and Polish.
