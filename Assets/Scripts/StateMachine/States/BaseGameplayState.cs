@@ -49,6 +49,8 @@ public class BaseGameplayState : StateWithMenu<GameplayMenu>
 
         eventChannelSO.OnGameplayClear?.Invoke();
         gameController.UnloadGame();
+
+        StopAllCoroutines();
     }
 
     private void OnFirstEntry()
