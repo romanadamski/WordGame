@@ -50,6 +50,11 @@ public class WordleController : BaseGameController
         guesses = gameStateSO.CurrentLanguageConfig.Guesses.text.Split("\n").ToList();
         answers = gameStateSO.CurrentLanguageConfig.Answers.text.Split("\n").ToList();
 
+        // fix for polish words with spaces in the middle or capital letters
+        const string letters = "a¹bcædeêfghijkl³mnñoópqrsœtuvwxyzŸ¿";
+        guesses = guesses.Select(w => w.Trim()).ToList();
+        answers = answers.Select(w => w.Trim()).Where(w => w.Length == 5 && w.All(c => letters.Contains(c))).ToList();
+
         warningTextParent.SetActive(false);
         warningText.text = string.Empty;
 

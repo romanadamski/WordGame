@@ -9,15 +9,15 @@ using UnityEngine;
 public enum PolishKeyCode
 {
     None = 0,
-    A1, //¥
-    C1, //Æ
-    E1, //Ê
-    L1, //£
-    O1, //Ó
-    S1, //Œ
-    N1, //Ñ
-    Z1, //¯
-    Z2 //
+    A1, //Ä„
+    C1, //Ä†
+    E1, //Ä˜
+    L1, //Å
+    O1, //Ã“
+    S1, //Åš
+    N1, //Åƒ
+    Z1, //Å»
+    Z2 //Å¹
 }
 
 [Serializable]
@@ -116,15 +116,15 @@ public class KeyboardController : MonoBehaviour
         return polishKeyCode switch
         {
             PolishKeyCode.None => '\0',
-            PolishKeyCode.A1 => '¹',
-            PolishKeyCode.C1 => 'æ',
-            PolishKeyCode.E1 => 'ê',
-            PolishKeyCode.L1 => '³',
-            PolishKeyCode.O1 => 'ó',
-            PolishKeyCode.S1 => 'œ',
-            PolishKeyCode.N1 => 'ñ',
-            PolishKeyCode.Z1 => '¿',
-            PolishKeyCode.Z2 => 'Ÿ',
+            PolishKeyCode.A1 => 'Ä…',
+            PolishKeyCode.C1 => 'Ä‡',
+            PolishKeyCode.E1 => 'Ä™',
+            PolishKeyCode.L1 => 'Å‚',
+            PolishKeyCode.O1 => 'Ã³',
+            PolishKeyCode.S1 => 'Å›',
+            PolishKeyCode.N1 => 'Å„',
+            PolishKeyCode.Z1 => 'Å¼',
+            PolishKeyCode.Z2 => 'Åº',
             _ => '\0',
         };
     }
